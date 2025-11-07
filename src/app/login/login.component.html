@@ -1,0 +1,58 @@
+<!-- Background layers -->
+<div class="globe-bg" aria-hidden="true"></div>
+<canvas class="ripple-canvas" aria-hidden="true"></canvas>
+
+<div class="symbol-background">
+  <span *ngFor="let s of symbols">{{ "5" }}</span>
+  <!-- Numbers 
+  <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span>
+  <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+
+
+  <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span>
+  <span>f</span><span>g</span><span>h</span><span>i</span><span>j</span>
+
+  <span>[</span><span>]</span><span>(</span><span>)</span><span>;</span>
+  <span>:</span><span>=</span><span>+</span><span>-</span><span>*</span>
+  <span>/</span><span>&amp;</span><span>|</span><span>^</span><span>~</span>
+  <span>#</span><span>$</span><span>%</span><span>!</span><span>?</span>
+
+  <
+  <span>λ</span><span>∞</span><span>∑</span><span>∫</span><span>π</span>
+  <span>Ω</span><span>√</span><span>≈</span><span>≠</span>
+</div>
+
+Login form -->
+</div>
+<div class="background-wrapper">
+  <div class="login-container" role="main" aria-labelledby="login-heading">
+    <h2 id="login-heading" class="form-title">Login</h2>
+
+    <form (ngSubmit)="login()" novalidate>
+      <input
+        type="email"
+        [(ngModel)]="loginData.email"
+        name="email"
+        placeholder="Email"
+        required
+        autocomplete="email"
+        aria-label="Email" />
+
+      <input
+        type="password"
+        [(ngModel)]="loginData.password"
+        name="password"
+        placeholder="Password"
+        required
+        autocomplete="current-password"
+        aria-label="Password" />
+
+      <button type="submit">Login</button>
+
+      <p class="signup-line">
+        New user? <a routerLink="/register">Register here</a>
+      </p>
+    </form>
+  </div>
+</div>
+

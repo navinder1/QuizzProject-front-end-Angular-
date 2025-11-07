@@ -1,0 +1,50 @@
+<div class="quiz-container">
+  <h2>Quiz App</h2>
+
+  <!-- Filters -->
+  <div class="filters">
+    <select [(ngModel)]="selectedLevel">
+      <option value="">Select Level</option>
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+
+     <input type="text" [(ngModel)]="selectedTopic" placeholder="Enter Topic" />
+
+    <input type="number" [(ngModel)]="selectedCount" min="1" placeholder="Number of Questions" />
+
+    <button (click)="fetchFilteredQuiz()">Start Quiz</button>
+  </div>
+
+  <!-- Timer -->
+  <div *ngIf="quizList.length > 0 && !quizCompleted">
+    <h3>Time Left: {{ timerDisplay }}</h3>
+  </div>
+
+  <!-- Quiz Questions -->
+  <div *ngFor="let q of quizList">
+    <h4>{{ q.question }}</h4>
+    <div *ngFor="let opt of q.options">
+      <label>
+        <input type="radio"
+               [name]="'q' + q.id"
+               [value]="opt"
+               (change)="selectAnswer(q.id, opt)"
+               [disabled]="quizCompleted" />
+        {{ opt }}
+      </label>
+    </div>
+  </div>
+
+  <!-- Submit button -->
+  <div *ngIf="quizList.length > 0 && !quizCompleted">
+    <button (click)="submitQuiz()">Submit Quiz</button>
+  </div>
+
+  <!-- Score -->
+  <div *ngIf="quizCompleted">
+    <h3>Your Score: {{ score }}/{{ quizList.length }}</h3>
+    <button (click)="resetQuiz()">Restart Quiz</button>
+  </div>
+</div>

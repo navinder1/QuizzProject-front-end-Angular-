@@ -1,0 +1,235 @@
+/* ========================
+   Background Layers
+   ======================== */
+
+.globe-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url('../../assets/globe.jpg') no-repeat center center fixed;
+  background-size: cover;
+  opacity: 1;
+  z-index: -2;
+  pointer-events: none;
+  filter: brightness(0.85);
+}
+
+/* Each symbol styling with slightly higher opacity */
+.symbol-background span {
+  display: inline-block;
+  font-size: 1.8rem;
+  opacity: 0.15; /* Increased from 0.08 for better visibility */
+  user-select: none;
+  transform: rotate(calc(-30deg + 60deg * var(--rand))) scale(calc(0.7 + 0.5 * var(--rand)));
+  transition: opacity 0.9s ease;
+  animation: flicker 3s infinite alternate ease-in-out;
+}
+
+/* Flicker effect updated to match increased base opacity */
+@keyframes flicker {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.18; }
+}
+/* Ripple canvas placeholder (for future JS ripple effect) */
+.ripple-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ========================
+   Glassmorphic Login Form
+   ======================== */
+
+.background-wrapper {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  opacity: 0.999;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  perspective: 900px; /* For 3D effects */
+  background: transparent;
+}
+
+.login-container {
+  background: rgba(255 255 255 / 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 2.5rem 3rem;
+  width: 380px;
+  max-width: 90vw;
+  box-shadow:
+    0 20px 60px rgba(79, 70, 229, 0.35),
+    inset 0 0 1.5rem rgba(255 255 255 / 0.12);
+  border: 1px solid rgba(255 255 255 / 0.1);
+  color: #e0e0ff;
+  text-align: center;
+  transform-style: preserve-3d;
+  transition: box-shadow 0.3s ease;
+}
+
+.login-container:hover {
+  box-shadow:
+    0 25px 75px rgba(79, 70, 229, 0.6),
+    inset 0 0 2rem rgba(255 255 255 / 0.2);
+}
+
+.form-title {
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 8px #6366f1aa;
+}
+
+/* Inputs */
+input[type="email"],
+input[type="password"] {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  margin: 12px 0;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255 255 255 / 0.15);
+  background: rgba(255 255 255 / 0.06);
+  color: #eee;
+  outline: none;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: inherit;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 12px #7c3aed88;
+  background: rgba(124, 58, 237, 0.15);
+}
+
+input::placeholder {
+  color: rgba(255 255 255 / 0.6);
+  font-style: italic;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  font-family: inherit;
+}
+
+button:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 16px 35px rgba(79, 70, 229, 0.6);
+}
+
+button:active {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 25px rgba(79, 70, 229, 0.5);
+}
+
+/* Signup link */
+.signup-line {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: rgba(255 255 255 / 0.75);
+}
+
+.signup-line a {
+  color: #bfdbfe;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signup-line a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .login-container {
+    width: 90vw;
+    padding: 1.8rem 2rem;
+    border-radius: 14px;
+  }
+  .form-title {
+    font-size: 1.3rem;
+  }
+  .background-symbols {
+    font-size: 1.6rem;
+    gap: 6px;
+  }
+}
+
+/* ========================
+   Symbol Background Layer
+   ======================== */
+.symbol-background {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  user-select: none;
+  z-index: -2;
+  background: radial-gradient(ellipse at center, #0a0a0a 0%, #1a1a1a 100%);
+  overflow: hidden;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 6px;
+  padding: 1rem;
+  mix-blend-mode: screen;
+}
+
+/* Each symbol styling and random transform */
+.symbol-background span {
+  display: inline-block;
+  font-size: 1.8rem;
+  opacity: 0.08;
+  user-select: none;
+  /* Combine rotation and scale into transform */
+  transform: rotate(calc(-30deg + 60deg * var(--rand))) scale(calc(0.7 + 0.5 * var(--rand)));
+  transition: opacity 0.9s ease;
+  animation: flicker 3s infinite alternate ease-in-out;
+}
+
+/* Flicker effect for subtle animation */
+@keyframes flicker {
+  0%, 100% { opacity: 0.07; }
+  50% { opacity: 0.13; }
+}
+
+/* Randomness using CSS variables for each span */
+.symbol-background span:nth-child(1)  { --rand: 0.2; }
+.symbol-background span:nth-child(2)  { --rand: 0.5; }
+.symbol-background span:nth-child(3)  { --rand: 0.9; }
+.symbol-background span:nth-child(4)  { --rand: 0.3; }
+.symbol-background span:nth-child(5)  { --rand: 0.6; }
+.symbol-background span:nth-child(6)  { --rand: 0.1; }
+.symbol-background span:nth-child(7)  { --rand: 0.7; }
+.symbol-background span:nth-child(8)  { --rand: 0.4; }
+.symbol-background span:nth-child(9)  { --rand: 0.8; }
+.symbol-background span:nth-child(10) { --rand: 0.15; }
+/* Add more nth-child rules for more spans */
